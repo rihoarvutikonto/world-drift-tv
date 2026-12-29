@@ -97,9 +97,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete v1.0.0 --yes || true
-          git tag -f v1.0.0
-          git push -f origin v1.0.0
-          gh release create v1.0.0 world-drift-tv.apk \
-            --title "World Drift TV v1.0.0 (Android TV / Fire TV APK)" \
-            --notes "Hardware-accelerated Android TV / Google TV / Fire TV APK for World Drift TV. Direct Downloader link: https://github.com/${{ github.repository }}/releases/latest/download/world-drift-tv.apk"
+          gh release delete v1.1.0 --yes || true
+          git tag -f v1.1.0
+          git push -f origin v1.1.0
+          gh release create v1.1.0 world-drift-tv.apk \
+            --title "World Drift TV v1.1.0 (Android TV / Fire TV APK)" \
+            --notes "Hardware-accelerated Android TV / Google TV / Fire TV APK for World Drift TV with 5-way D-pad navigation and smart Back handling. Direct Downloader link: https://github.com/${{ github.repository }}/releases/latest/download/world-drift-tv.apk"

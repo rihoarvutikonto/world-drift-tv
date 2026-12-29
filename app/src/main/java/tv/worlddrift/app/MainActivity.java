@@ -134,6 +134,8 @@ public class MainActivity extends Activity {
                     return true;
                 case KeyEvent.KEYCODE_DPAD_CENTER:
                 case KeyEvent.KEYCODE_ENTER:
+                    sendJsKey("Enter");
+                    return true;
                 case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:
                     sendJsKey(" ");
                     return true;
@@ -141,13 +143,22 @@ public class MainActivity extends Activity {
                     sendJsKey("n");
                     return true;
                 case KeyEvent.KEYCODE_BACK:
-                    // First Back press sends Escape (closes modal / exits Dispatch); double-press exits app
-                    sendJsKey("Escape");
-                    long now = System.currentTimeMillis();
-                    if (now - lastBackMs < 1400L) {
-                        finish();
-                    }
-                    lastBackMs = now;
+                    // Let web app dismiss modal / Dispatch / dock first; double-Back only exits when idle
+                    webView.evaluateJavascript("window.__wdHandleBack ? window.__wdHandleBack() : 'idle'", value -> {
+                        if (value != null && value.contains("consumed")) {
+                            return;
+                        }
+                        long now = System.currentTimeMillis();
+                        if (now - lastBackMs < 1800L) {
+                            finish();
+                        } else {
+                            lastBackMs = now;
+                            webView.evaluateJavascript(
+                                    "document.getElementById('toast') && (function(){var t=document.getElementById('toast');t.textContent='Press Back again to exit';t.classList.remove('hidden');setTimeout(function(){t.classList.add('hidden');},1800);})()",
+                                    null
+                            );
+                        }
+                    });
                     return true;
                 default:
                     break;
