@@ -36,7 +36,7 @@ public class MainActivity extends Activity {
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.parseColor("#02050c"));
-        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        // Rely on window hardware acceleration (no redundant full-screen offscreen FBO copy on TV GPUs)
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);
         webView.setHorizontalScrollBarEnabled(false);
